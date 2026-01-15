@@ -4,6 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
+<<<<<<< HEAD
     "content-hash": "26377ff0849a20e82a7a01d06ea920b5",
     "packages": [
         {
@@ -62,6 +63,11 @@
             "time": "2025-11-19T17:15:36+00:00"
         },
         {
+=======
+    "content-hash": "8078c81fbb23f3fc37578b2651f04cc5",
+    "packages": [
+        {
+>>>>>>> bf43caa (initial commit)
             "name": "brick/math",
             "version": "0.14.1",
             "source": {
@@ -191,6 +197,7 @@
             "time": "2024-02-09T16:56:22+00:00"
         },
         {
+<<<<<<< HEAD
             "name": "dasprid/enum",
             "version": "1.0.7",
             "source": {
@@ -241,6 +248,8 @@
             "time": "2025-09-16T12:23:56+00:00"
         },
         {
+=======
+>>>>>>> bf43caa (initial commit)
             "name": "dflydev/dot-access-data",
             "version": "v3.0.3",
             "source": {
@@ -1158,6 +1167,7 @@
             "time": "2025-08-22T14:27:06+00:00"
         },
         {
+<<<<<<< HEAD
             "name": "inertiajs/inertia-laravel",
             "version": "v2.0.19",
             "source": {
@@ -1291,6 +1301,8 @@
             "time": "2025-12-15T14:48:33+00:00"
         },
         {
+=======
+>>>>>>> bf43caa (initial commit)
             "name": "laravel/framework",
             "version": "v12.47.0",
             "source": {
@@ -1514,6 +1526,7 @@
         },
         {
             "name": "laravel/prompts",
+<<<<<<< HEAD
             "version": "v0.3.9",
             "source": {
                 "type": "git",
@@ -1524,6 +1537,18 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/laravel/prompts/zipball/5c41bf0555b7cfefaad4e66d3046675829581ac4",
                 "reference": "5c41bf0555b7cfefaad4e66d3046675829581ac4",
+=======
+            "version": "v0.3.10",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/laravel/prompts.git",
+                "reference": "360ba095ef9f51017473505191fbd4ab73e1cab3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/laravel/prompts/zipball/360ba095ef9f51017473505191fbd4ab73e1cab3",
+                "reference": "360ba095ef9f51017473505191fbd4ab73e1cab3",
+>>>>>>> bf43caa (initial commit)
                 "shasum": ""
             },
             "require": {
@@ -1567,9 +1592,15 @@
             "description": "Add beautiful and user-friendly forms to your command-line applications.",
             "support": {
                 "issues": "https://github.com/laravel/prompts/issues",
+<<<<<<< HEAD
                 "source": "https://github.com/laravel/prompts/tree/v0.3.9"
             },
             "time": "2026-01-07T21:00:29+00:00"
+=======
+                "source": "https://github.com/laravel/prompts/tree/v0.3.10"
+            },
+            "time": "2026-01-13T20:29:29+00:00"
+>>>>>>> bf43caa (initial commit)
         },
         {
             "name": "laravel/serializable-closure",
@@ -1699,6 +1730,7 @@
             "time": "2025-12-19T19:16:45+00:00"
         },
         {
+<<<<<<< HEAD
             "name": "laravel/wayfinder",
             "version": "v0.1.13",
             "source": {
@@ -1762,6 +1794,8 @@
             "time": "2026-01-12T19:57:57+00:00"
         },
         {
+=======
+>>>>>>> bf43caa (initial commit)
             "name": "league/commonmark",
             "version": "2.8.0",
             "source": {
@@ -2828,6 +2862,7 @@
             "time": "2025-11-20T02:34:59+00:00"
         },
         {
+<<<<<<< HEAD
             "name": "paragonie/constant_time_encoding",
             "version": "v3.1.3",
             "source": {
@@ -2897,6 +2932,8 @@
             "time": "2025-09-24T15:06:41+00:00"
         },
         {
+=======
+>>>>>>> bf43caa (initial commit)
             "name": "phpoption/phpoption",
             "version": "1.9.5",
             "source": {
@@ -2972,6 +3009,7 @@
             "time": "2025-12-27T19:41:33+00:00"
         },
         {
+<<<<<<< HEAD
             "name": "phpstan/phpdoc-parser",
             "version": "2.3.1",
             "source": {
@@ -3071,6 +3109,8 @@
             "time": "2025-09-19T22:51:08+00:00"
         },
         {
+=======
+>>>>>>> bf43caa (initial commit)
             "name": "psr/clock",
             "version": "1.0.0",
             "source": {
@@ -8120,6 +8160,56 @@
             "time": "2025-11-21T15:09:14+00:00"
         },
         {
+<<<<<<< HEAD
+=======
+            "name": "phpstan/phpdoc-parser",
+            "version": "2.3.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phpstan/phpdoc-parser.git",
+                "reference": "16dbf9937da8d4528ceb2145c9c7c0bd29e26374"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/16dbf9937da8d4528ceb2145c9c7c0bd29e26374",
+                "reference": "16dbf9937da8d4528ceb2145c9c7c0bd29e26374",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^7.4 || ^8.0"
+            },
+            "require-dev": {
+                "doctrine/annotations": "^2.0",
+                "nikic/php-parser": "^5.3.0",
+                "php-parallel-lint/php-parallel-lint": "^1.2",
+                "phpstan/extension-installer": "^1.0",
+                "phpstan/phpstan": "^2.0",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0",
+                "phpunit/phpunit": "^9.6",
+                "symfony/process": "^5.2"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "PHPStan\\PhpDocParser\\": [
+                        "src/"
+                    ]
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "PHPDoc parser with support for nullable, intersection and generic types",
+            "support": {
+                "issues": "https://github.com/phpstan/phpdoc-parser/issues",
+                "source": "https://github.com/phpstan/phpdoc-parser/tree/2.3.1"
+            },
+            "time": "2026-01-12T11:33:04+00:00"
+        },
+        {
+>>>>>>> bf43caa (initial commit)
             "name": "phpunit/php-code-coverage",
             "version": "12.5.2",
             "source": {

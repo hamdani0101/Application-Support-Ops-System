@@ -29,9 +29,12 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+<<<<<<< HEAD
             'two_factor_secret' => null,
             'two_factor_recovery_codes' => null,
             'two_factor_confirmed_at' => null,
+=======
+>>>>>>> bf43caa (initial commit)
         ];
     }
 
@@ -44,6 +47,7 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+<<<<<<< HEAD
 
     /**
      * Indicate that the model has two-factor authentication configured.
@@ -56,4 +60,6 @@ class UserFactory extends Factory
             'two_factor_confirmed_at' => now(),
         ]);
     }
+=======
+>>>>>>> bf43caa (initial commit)
 }

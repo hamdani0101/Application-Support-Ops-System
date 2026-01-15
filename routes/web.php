@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+<<<<<<< HEAD
 use Inertia\Inertia;
 use Laravel\Fortify\Features;
 
@@ -17,3 +18,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 require __DIR__.'/settings.php';
+=======
+
+Route::get('/', function () {
+    return view('welcome');
+});
+>>>>>>> bf43caa (initial commit)
