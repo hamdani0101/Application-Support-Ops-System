@@ -2,15 +2,7 @@
 
 namespace App\Providers;
 
-<<<<<<< HEAD
-use Carbon\CarbonImmutable;
-use Illuminate\Support\Facades\Date;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Validation\Rules\Password;
-=======
-use Illuminate\Support\ServiceProvider;
->>>>>>> bf43caa (initial commit)
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -27,29 +19,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-<<<<<<< HEAD
-        $this->configureDefaults();
-    }
-
-    protected function configureDefaults(): void
-    {
-        Date::use(CarbonImmutable::class);
-
-        DB::prohibitDestructiveCommands(
-            app()->isProduction(),
-        );
-
-        Password::defaults(fn (): ?Password => app()->isProduction()
-            ? Password::min(12)
-                ->mixedCase()
-                ->letters()
-                ->numbers()
-                ->symbols()
-                ->uncompromised()
-            : null
-        );
-=======
         //
->>>>>>> bf43caa (initial commit)
     }
 }

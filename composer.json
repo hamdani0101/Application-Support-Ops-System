@@ -1,10 +1,6 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-<<<<<<< HEAD
-    "name": "laravel/react-starter-kit",
-=======
     "name": "laravel/laravel",
->>>>>>> bf43caa (initial commit)
     "type": "project",
     "description": "The skeleton application for the Laravel framework.",
     "keywords": [
@@ -14,16 +10,8 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
-<<<<<<< HEAD
-        "inertiajs/inertia-laravel": "^2.0",
-        "laravel/fortify": "^1.30",
-        "laravel/framework": "^12.0",
-        "laravel/tinker": "^2.10.1",
-        "laravel/wayfinder": "^0.1.9"
-=======
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10.1"
->>>>>>> bf43caa (initial commit)
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -60,25 +48,8 @@
             "Composer\\Config::disableProcessTimeout",
             "npx concurrently -c \"#93c5fd,#c4b5fd,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"npm run dev\" --names='server,queue,vite'"
         ],
-<<<<<<< HEAD
-        "dev:ssr": [
-            "npm run build:ssr",
-            "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"php artisan inertia:start-ssr\" --names=server,queue,logs,ssr --kill-others"
-        ],
-        "lint": [
-            "pint --parallel"
-        ],
-        "test:lint": [
-            "pint --parallel --test"
-        ],
         "test": [
             "@php artisan config:clear --ansi",
-            "@test:lint",
-=======
-        "test": [
-            "@php artisan config:clear --ansi",
->>>>>>> bf43caa (initial commit)
             "@php artisan test"
         ],
         "post-autoload-dump": [
