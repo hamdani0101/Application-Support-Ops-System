@@ -1,0 +1,492 @@
+body {
+    background: #f5f7f9;
+}
+
+.app-content {
+    padding-top: 24px;
+    padding-bottom: 60px;
+}
+
+.nav-user {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    font-weight: 500;
+}
+
+.role-tag {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.22);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.logout-form {
+    display: inline;
+}
+
+.logout-form button {
+    padding: 0;
+    height: auto;
+    line-height: 64px;
+    text-transform: none;
+    font-size: 1rem;
+}
+
+.flash-message {
+    margin-top: 8px;
+}
+
+.validation-errors {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.hero {
+    padding: 48px 0 24px;
+}
+
+.hero h3 {
+    margin-top: 0;
+}
+
+.page-heading {
+    margin-bottom: 8px;
+}
+
+.filter-bar {
+    padding-bottom: 0;
+}
+
+.ticket-card {
+    border-radius: 6px;
+}
+
+.ticket-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ticket-title {
+    font-size: 1.15rem;
+    font-weight: 500;
+}
+
+.ticket-number {
+    color: #90a4ae;
+    font-weight: 600;
+}
+
+.ticket-pills {
+    display: flex;
+    gap: 6px;
+}
+
+.ticket-excerpt {
+    margin: 10px 0;
+    color: #546e7a;
+}
+
+.ticket-meta {
+    font-size: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.pill-open {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.pill-progress {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+.pill-resolved {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.pill-low {
+    background: #f1f8e9;
+    color: #558b2f;
+}
+
+.pill-medium {
+    background: #fff8e1;
+    color: #f9a825;
+}
+
+.pill-high {
+    background: #ffebee;
+    color: #c62828;
+}
+
+/* Roles */
+
+.pill-role-user {
+    background: #eceff1;
+    color: #455a64;
+}
+
+.pill-role-ops {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.pill-role-admin {
+    background: #f3e5f5;
+    color: #6a1b9a;
+}
+
+/* User management */
+
+.users-table td {
+    vertical-align: middle;
+}
+
+.users-actions {
+    white-space: nowrap;
+}
+
+.inline-form {
+    display: inline-block;
+    margin-left: 6px;
+}
+
+.status-large {
+    font-size: 13px;
+    padding: 4px 14px;
+}
+
+.ticket-description {
+    white-space: normal;
+}
+
+.select-label {
+    position: static;
+    display: block;
+    margin-bottom: 4px;
+    color: #9e9e9e;
+}
+
+.mt-4 {
+    margin-top: 1.5rem;
+}
+
+.pagination-wrapper {
+    margin-top: 16px;
+}
+
+/* Monitoring / log viewer */
+
+.monitoring-card .card-title {
+    margin-bottom: 0;
+}
+
+.monitoring-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.monitoring-counts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 16px;
+}
+
+.monitoring-empty {
+    margin-bottom: 0;
+}
+
+.monitoring-list {
+    margin: 12px 0 0;
+}
+
+.monitoring-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 0;
+    border-top: 1px solid #eceff1;
+}
+
+.monitoring-message {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.log-source code {
+    word-break: break-all;
+}
+
+.filter-actions {
+    padding-top: 10px;
+}
+
+.log-entry {
+    background: #fff;
+    border-left: 4px solid #cfd8dc;
+    border-radius: 4px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.log-entry-emergency,
+.log-entry-alert,
+.log-entry-critical,
+.log-entry-error {
+    border-left-color: #c62828;
+}
+
+.log-entry-warning {
+    border-left-color: #ef6c00;
+}
+
+.log-entry-notice {
+    border-left-color: #0277bd;
+}
+
+.log-entry-info {
+    border-left-color: #1565c0;
+}
+
+.log-entry-debug {
+    border-left-color: #90a4ae;
+}
+
+.log-entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.log-time {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: #546e7a;
+}
+
+.log-channel {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #90a4ae;
+}
+
+.log-level {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.log-level-emergency,
+.log-level-alert,
+.log-level-critical,
+.log-level-error {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.log-level-warning {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+.log-level-notice {
+    background: #e1f5fe;
+    color: #0277bd;
+}
+
+.log-level-info {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.log-level-debug {
+    background: #eceff1;
+    color: #546e7a;
+}
+
+.log-message {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.log-details {
+    margin-top: 8px;
+}
+
+.log-details summary {
+    cursor: pointer;
+    color: #1565c0;
+    font-size: 13px;
+}
+
+.log-detail {
+    background: #263238;
+    color: #eceff1;
+    padding: 12px;
+    border-radius: 4px;
+    overflow: auto;
+    max-height: 320px;
+    font-size: 12px;
+    white-space: pre-wrap;
+}
+
+.pill-error-count {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.pill-warning-count {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+.pill-critical {
+    background: #ffcdd2;
+    color: #b71c1c;
+}
+
+/* System status */
+
+.status-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.status-banner-up {
+    background: #e8f5e9;
+    color: #1b5e20;
+}
+
+.status-banner-down {
+    background: #ffebee;
+    color: #b71c1c;
+}
+
+.status-banner-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.status-card {
+    height: calc(100% - 16px);
+}
+
+.status-card .card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.status-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #78909c;
+}
+
+.status-pill {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 3px 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.status-up {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status-down {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.status-metric {
+    font-size: 2.6rem;
+    line-height: 1;
+    font-weight: 700;
+}
+
+.status-metric-good {
+    color: #2e7d32;
+}
+
+.status-metric-bad {
+    color: #c62828;
+}
+
+.status-message {
+    margin: 4px 0 0;
+    color: #37474f;
+    font-size: 14px;
+}
+
+.status-meta {
+    margin: 0;
+    font-size: 12px;
+    color: #78909c;
+}
+
+.status-link {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-table {
+    margin-top: 8px;
+}
+
+.status-footnote {
+    font-size: 12px;
+    margin-bottom: 0;
+}

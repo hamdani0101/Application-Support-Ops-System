@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->dateTime('email_verified_at')->nullable();
             $table->string('password');
-            $table->tinyInteger('role')->default(1)->comment('1 = user, 2 = support');
+            $table->tinyInteger('role')->default(1)->comment('1 = user, 2 = ops, 3 = admin');
             $table->rememberToken();
             $table->dateTime('created_at');
             $table->dateTime('updated_at');
