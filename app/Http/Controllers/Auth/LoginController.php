@@ -5,57 +5,57 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Routing\Controllers\HasMiddleware;
-use Illuminate\Routing\Controllers\Middleware;
 
-class LoginController extends Controller implements HasMiddleware
+class LoginController extends Controller
 {
-
-    public static function middleware(): array
+    /**
+     * Show the login form.
+     */
+    public function showLoginForm()
     {
-        return [
-            new Middleware('guest:web', except: ['logout'])
-        ];
+        return view('auth.login');
     }
 
+    /**
+     * Authenticate using either the username (name) or email address.
+     */
     public function login(Request $request)
     {
         $request->validate([
-            'account' => ['required', 'regex:/^(?:[a-zA-Z0-9_]{3,16}|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})$/i'],
-            'password' => ['required'],
+            'account' => ['required', 'string'],
+            'password' => ['required', 'string'],
         ]);
 
-        try{
-            $type = 'username';
-            if(str_contains($request->account, '@')){
-                $type = 'email';
-            }
+        $field = str_contains($request->account, '@') ? 'email' : 'name';
 
-            $remember_me = false;
-            if(isset($request->remember_me)){
-                $remember_me = true;
-            }
+        $authenticated = Auth::guard('web')->attempt([
+            $field => $request->account,
+            'password' => $request->password,
+        ], $request->boolean('remember_me'));
 
-            if(Auth::guard('web')->attempt([$type => $request->account, 'password' => $request->password], $remember_me)){
-                return redirect('dashboard');
-            }else{
-                return redirect()->back()->with('error', ucwords($type).' Or Password Salah. Silahkan Coba Lagi');
-            }
-
-        }catch(\Exception $e){
-            return redirect()->back()->with('error', 'Terjadi Kesalahan pada sistem.');
+        if (! $authenticated) {
+            return back()
+                ->withInput($request->only('account'))
+                ->with('error', ucfirst($field).' or password is incorrect.');
         }
+
+        $request->session()->regenerate();
+
+        return redirect()
+            ->intended(route('dashboard'))
+            ->with('success', 'Welcome back, '.$request->user()->name.'!');
     }
 
-
+    /**
+     * Log the current user out.
+     */
     public function logout(Request $request)
     {
-        if(Auth::guard('web')->logout()){
-            return redirect('home');
-        }else{
-            return redirect()->back();
-        }
+        Auth::guard('web')->logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('home')->with('success', 'You have been logged out.');
     }
-
-
 }

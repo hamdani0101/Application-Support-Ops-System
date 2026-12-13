@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'status' => [
+        'api_url' => env('SYSTEM_STATUS_API_URL'),
+        'api_timeout' => (int) env('SYSTEM_STATUS_API_TIMEOUT', 3),
+    ],
+
 ];

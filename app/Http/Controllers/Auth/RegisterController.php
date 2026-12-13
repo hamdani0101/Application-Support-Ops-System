@@ -3,44 +3,44 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Routing\Controllers\HasMiddleware;
-use Illuminate\Routing\Controllers\Middleware;
-use App\Models\User;
+use Illuminate\Validation\Rules\Password;
 
-class RegisterController extends Controller implements HasMiddleware
+class RegisterController extends Controller
 {
-    public static function middleware(): array
+    /**
+     * Show the registration form.
+     */
+    public function showRegisterForm()
     {
-        return [
-            new Middleware('guest:web')
-        ];
+        return view('auth.register');
     }
 
+    /**
+     * Create a new account and log the user in.
+     */
     public function register(Request $request)
     {
-        $request->validate([
-            'username' => ['required', 'unique:users'],
-            'email' => ['required', 'unique:users'],
-            'password' => ['required', 'password'],
+        $data = $request->validate([
+            'name' => ['required', 'string', 'min:3', 'max:50', 'unique:users,name'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'confirmed', Password::min(6)],
         ]);
 
-        try{
-            $created = User::created([
-                'username' => $request->username,
-                'email' => $request->email,
-                'password' => Hash::make($request->password),
-            ]);
+        $user = User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'password' => $data['password'],
+            'role' => User::ROLE_USER,
+        ]);
 
-            if($created){
-                return redirect()->back()->with('success', 'silahkan verifikasi email anda.');
-            }else{
-                return redirect()->back()->with('error', 'Terjadi Kesalahan sistem');
-            }
-        }catch(\Exception $e){
-            return redirect()->back()->with('error', 'Terjadi Kesalahan sistem');
-        }
+        Auth::guard('web')->login($user);
+        $request->session()->regenerate();
+
+        return redirect()
+            ->route('dashboard')
+            ->with('success', 'Account created. You can now report a problem.');
     }
 }
