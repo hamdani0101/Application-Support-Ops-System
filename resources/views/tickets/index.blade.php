@@ -3,17 +3,18 @@
 @section('title', auth()->user()->isOps() ? 'All Tickets' : 'My Tickets')
 
 @section('content')
-    <div class="row page-heading">
-        <div class="col s12 m7">
-            <h4>{{ auth()->user()->isOps() ? 'All Tickets' : 'My Tickets' }}</h4>
-            <p class="grey-text">
+    <div class="page-heading">
+        <div class="page-heading-left">
+            <p class="eyebrow"><span class="eyebrow-dot"></span>Support desk</p>
+            <h1 class="page-title">{{ auth()->user()->isOps() ? 'Semua Tiket' : 'Tiket Saya' }}</h1>
+            <p class="page-subtitle">
                 {{ auth()->user()->isOps()
-                    ? 'Assign tickets, keep statuses current, and close the loop.'
-                    : 'Track the problems you have reported.' }}
+                    ? 'Tugaskan tiket, perbarui status, dan pastikan masalah terselesaikan.'
+                    : 'Pantau perkembangan masalah yang sudah Anda laporkan.' }}
             </p>
         </div>
-        <div class="col s12 m5 right-align">
-            <a href="{{ route('tickets.create') }}" class="btn teal">Report a Problem</a>
+        <div class="page-heading-actions">
+            <a href="{{ route('tickets.create') }}" class="btn-brand waves-effect waves-light"><span>Lapor Masalah</span><span class="material-icons-round btn-icon">add</span></a>
         </div>
     </div>
 
@@ -22,19 +23,21 @@
     @endif
 
     <form method="GET" action="{{ route('tickets.index') }}" class="card-panel filter-bar">
-        <div class="row">
-            <div class="input-field col s12 m3">
-                <select name="status" class="browser-default">
-                    <option value="">All statuses</option>
+        <div class="filter-grid">
+            <div class="filter-field">
+                <label for="filter-status">Status</label>
+                <select id="filter-status" name="status" class="browser-default">
+                    <option value="">Semua status</option>
                     @foreach ($statuses as $value => $label)
                         <option value="{{ $value }}" @selected(request('status') === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
             </div>
 
-            <div class="input-field col s12 m3">
-                <select name="priority" class="browser-default">
-                    <option value="">All priorities</option>
+            <div class="filter-field">
+                <label for="filter-priority">Prioritas</label>
+                <select id="filter-priority" name="priority" class="browser-default">
+                    <option value="">Semua prioritas</option>
                     @foreach ($priorities as $value => $label)
                         <option value="{{ $value }}" @selected(request('priority') === $value)>{{ $label }}</option>
                     @endforeach
@@ -42,24 +45,25 @@
             </div>
 
             @if (auth()->user()->isOps())
-                <div class="input-field col s12 m3">
-                    <select name="assigned" class="browser-default">
-                        <option value="">Everyone</option>
-                        <option value="me" @selected(request('assigned') === 'me')>Assigned to me</option>
-                        <option value="unassigned" @selected(request('assigned') === 'unassigned')>Unassigned</option>
+                <div class="filter-field">
+                    <label for="filter-assigned">Penugasan</label>
+                    <select id="filter-assigned" name="assigned" class="browser-default">
+                        <option value="">Semua orang</option>
+                        <option value="me" @selected(request('assigned') === 'me')>Ditugaskan ke saya</option>
+                        <option value="unassigned" @selected(request('assigned') === 'unassigned')>Belum ditugaskan</option>
                     </select>
                 </div>
             @endif
 
-            <div class="col s12 m3">
-                <button type="submit" class="btn teal">Filter</button>
+            <div class="filter-actions-row">
+                <button type="submit" class="btn teal waves-effect waves-light">Terapkan</button>
                 <a href="{{ route('tickets.index') }}" class="btn-flat">Reset</a>
             </div>
         </div>
     </form>
 
     @forelse ($tickets as $ticket)
-        <div class="card ticket-card">
+        <div class="card ticket-card hoverable">
             <div class="card-content">
                 <div class="ticket-card-head">
                     <a href="{{ route('tickets.show', $ticket) }}" class="ticket-title">
@@ -73,19 +77,21 @@
 
                 <p class="ticket-excerpt">{{ \Illuminate\Support\Str::limit($ticket->description, 160) }}</p>
 
-                <div class="ticket-meta grey-text">
-                    <span>Reported by {{ $ticket->creator?->name ?? 'Unknown' }}</span>
-                    <span>·</span>
-                    <span>{{ $ticket->assignee ? 'Assigned to '.$ticket->assignee->name : 'Unassigned' }}</span>
-                    <span>·</span>
+                <div class="ticket-meta">
+                    <span>Dilaporkan oleh {{ $ticket->creator?->name ?? 'Unknown' }}</span>
+                    <span class="meta-dot">·</span>
+                    <span>{{ $ticket->assignee ? 'Ditugaskan ke '.$ticket->assignee->name : 'Belum ditugaskan' }}</span>
+                    <span class="meta-dot">·</span>
                     <span>{{ $ticket->created_at->diffForHumans() }}</span>
                 </div>
             </div>
         </div>
     @empty
-        <div class="card-panel center-align">
-            <p>No tickets found.</p>
-            <a href="{{ route('tickets.create') }}" class="btn teal">Report the first problem</a>
+        <div class="empty-state">
+            <div class="empty-icon"><span class="material-icons-round">inbox</span></div>
+            <h3>Belum ada tiket</h3>
+            <p>Tiket yang Anda buat atau yang perlu ditangani akan muncul di sini.</p>
+            <a href="{{ route('tickets.create') }}" class="btn-brand">Buat Tiket Pertama</a>
         </div>
     @endforelse
 

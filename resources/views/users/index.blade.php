@@ -3,28 +3,30 @@
 @section('title', 'User Management')
 
 @section('content')
-    <div class="row page-heading">
-        <div class="col s12 m8">
-            <h4>User Management</h4>
-            <p class="grey-text">Manage accounts and assign roles: User, Ops, or Admin.</p>
+    <div class="page-heading">
+        <div class="page-heading-left">
+            <p class="eyebrow"><span class="eyebrow-dot"></span>Administrasi</p>
+            <h1 class="page-title">Manajemen User</h1>
+            <p class="page-subtitle">Kelola akun dan tetapkan peran: User, Ops, atau Admin.</p>
         </div>
-        <div class="col s12 m4 right-align">
-            <a href="{{ route('users.create') }}" class="btn teal">Add User</a>
+        <div class="page-heading-actions">
+            <a href="{{ route('users.create') }}" class="btn-brand waves-effect waves-light"><span>Tambah User</span><span class="material-icons-round btn-icon">add</span></a>
         </div>
     </div>
 
     <form method="GET" action="{{ route('users.index') }}" class="card-panel filter-bar">
-        <div class="row">
-            <div class="input-field col s12 m4">
-                <select name="role" class="browser-default">
-                    <option value="">All roles</option>
+        <div class="filter-grid">
+            <div class="filter-field" style="max-width: 320px;">
+                <label for="filter-role">Peran</label>
+                <select id="filter-role" name="role" class="browser-default">
+                    <option value="">Semua peran</option>
                     @foreach ($roles as $value => $label)
                         <option value="{{ $value }}" @selected((string) $role === (string) $value)>{{ $label }}</option>
                     @endforeach
                 </select>
             </div>
-            <div class="col s12 m8 filter-actions">
-                <button type="submit" class="btn teal">Filter</button>
+            <div class="filter-actions-row">
+                <button type="submit" class="btn teal waves-effect waves-light">Terapkan</button>
                 <a href="{{ route('users.index') }}" class="btn-flat">Reset</a>
             </div>
         </div>
